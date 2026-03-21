@@ -40,7 +40,7 @@ while True:
                     if goles_l > goles_v:
                         tabla[local] += 3
                     elif goles_v > goles_l:
-                        tabla[local] += 3
+                        tabla[visitante] += 3
                     else:
                         tabla[local] += 1
                         tabla[visitante] += 1
@@ -51,11 +51,11 @@ while True:
                     print("Formato de goles invalidos")
                     print()
             else:
-                print("Formato de '-' invalido")
+                print("Formato invalido, ingrese con espacio ' - ' ")
                 print()
         else:
             print("Alguno de esos equipos no esta en la tabla")
-            print()       
+            print()
     elif opcion == 3:
         print("-----TABLA DE POSICIONES-----")
         print()
@@ -76,14 +76,14 @@ while True:
     elif opcion == 4:
         print("------ELIMINAR EQUIPO------")
         print()
-        
+
         eliminar = input("Ingrese equipo a eliminar: ").lower()
-        
+
         if eliminar in tabla:
             tabla.pop(eliminar)
             print("Equipo eliminado correctamente")
             print()
-        else: 
+        else:
             print("Ese equipo no existe")
     elif opcion == 5:
         print("------SALIENDO DEL PROGRAMA-------")
