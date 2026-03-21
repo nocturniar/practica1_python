@@ -1,23 +1,35 @@
 import random
 
-words = [
-    "python",
-    "programa",
-    "variable",
-    "funcion",
-    "bucle",
-    "cadena",
-    "entero",
-    "lista",
-]
+words = {
+    "general" : ["python", "programa"],
+    "datos" : ["cadena", "entero", "lista", "variable"],
+    "estructuras" : ["bucle", "funcion"]
+}
 
-word = random.choice(words)
 guessed = []
 attempts = 6
 puntos = 6
 
 print("¡Bienvenido al Ahorcado!")
 print()
+
+eleccion = ""
+
+while eleccion not in words:
+    print("Categorias disponibles: ")
+    
+    for categoria in words.keys():
+        print(" - ", categoria)
+        
+    eleccion = input("Elegí una categoria: ").lower()
+    
+    if eleccion not in words:
+        print("Esa categoria no existe, intenta de nuevo")
+        
+print(f"Se juega con la categoria {eleccion}")
+print()
+
+word = random.choice(words[eleccion])
 
 while attempts > 0:
     # Mostrar progreso: letras adivinadas y guiones para las que faltan
@@ -58,4 +70,4 @@ while attempts > 0:
 else:
     print(f"¡Perdiste! La palabra era: {word}")
     
-print(f"total de puntos: {puntos}")
+print(f"Total de puntos: {puntos}")
