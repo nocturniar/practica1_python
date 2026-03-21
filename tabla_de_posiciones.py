@@ -1,3 +1,4 @@
+# diccionario que guarda equipos y sus puntos
 tabla = {}
 
 while True:
@@ -29,7 +30,8 @@ while True:
 
         if local in tabla and visitante in tabla:
             marcador = input("Ingrese los resultados, formato (4 - 2): ")
-
+            
+            # separa los goles del marcador ingresado 
             if " - " in marcador:
                 partes = marcador.split(" - ")
 
@@ -65,14 +67,16 @@ while True:
             max_puntos = -1
             mejor_equipo = ""
 
+            # busca el equipo con mayor puntaje que aún no fue mostrado
             for equipo in tabla:
                 if equipo not in lista_equipos:
                     if tabla[equipo] > max_puntos:
                         max_puntos = tabla[equipo]
                         mejor_equipo = equipo
+
             if mejor_equipo != "":
                 print(f"{mejor_equipo}: {max_puntos} pts")
-                lista_equipos.append(mejor_equipo)
+                lista_equipos.append(mejor_equipo) 
     elif opcion == 4:
         print("------ELIMINAR EQUIPO------")
         print()
