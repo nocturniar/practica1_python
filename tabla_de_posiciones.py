@@ -55,4 +55,21 @@ while True:
                 print()
         else:
             print("Alguno de esos equipos no esta en la tabla")
-            print()
+            print()       
+    elif opcion == 3:
+        print("-----TABLA DE POSICIONES-----")
+        print()
+        equipos_mostrados = []
+
+        while len(equipos_mostrados) < len(tabla):
+            max_puntos = -1
+            mejor_equipo = ""
+
+            for equipo in tabla:
+                if equipo not in equipos_mostrados:
+                    if tabla[equipo] > max_puntos:
+                        max_puntos = tabla[equipo]
+                        mejor_equipo = equipo
+            if mejor_equipo != "":
+                print(f"{mejor_equipo}: {max_puntos} pts")
+                equipos_mostrados.append(mejor_equipo)
