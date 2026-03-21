@@ -51,14 +51,15 @@ for word in palabras_categoria:
         if "_" not in progress:
             print("¡Ganaste!")
             print()
-            puntos += 6 
+            puntos += 6
             break
 
         print(f"Intentos restantes: {attempts}")
         print(f"Letras usadas: {', '.join(guessed)}")
 
         letter = input("Ingresá una letra: ").lower()
-
+        
+        # verificacion de entrada 
         if len(letter) != 1 or not letter.isalpha():
             print("Entrada no válida")
             continue
@@ -78,15 +79,18 @@ for word in palabras_categoria:
     else:
         print(f"¡Perdiste! La palabra era: {word}")
         puntos = 0
-
+       
     cont += 1
 
-    # 
+    # condicion para preguntar al jugador si quiere seguir jugando
+    # pregunta si el jugador quiere seguir, mientras queden palabras disponibles
     if cont < len(palabras_categoria):
 
-        seguir = ""
+        seguir = input("Querés seguir jugando? Ingrese (s/n) ").lower()
+        
+        # validacion de entrada 
         while seguir not in ["s", "n"]:
-            seguir = input("Querés seguir jugando? (s/n) ").lower()
+           seguir = input("Ingrese únicamente (s/n): ").lower()
 
         if seguir == "n":
             print("Gracias por jugar")
