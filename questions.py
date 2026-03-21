@@ -14,6 +14,7 @@ words = [
 word = random.choice(words)
 guessed = []
 attempts = 6
+puntos = 6
 
 print("¡Bienvenido al Ahorcado!")
 print()
@@ -37,7 +38,7 @@ while attempts > 0:
     print(f"Letras usadas: {', '.join(guessed)}")
 
     letter = input("Ingresá una letra: ").lower()
-
+    
     if len(letter) != 1 or not letter.isalpha():
         print("Entrada no válida")
         continue
@@ -51,7 +52,10 @@ while attempts > 0:
         print("Esa letra no está en la palabra.")
         guessed.append(letter)
         attempts -= 1
+        puntos -= 1
     print()
 
 else:
     print(f"¡Perdiste! La palabra era: {word}")
+    
+print(f"total de puntos: {puntos}")
