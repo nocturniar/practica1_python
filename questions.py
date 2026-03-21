@@ -1,73 +1,98 @@
 import random
 
 words = {
-    "general" : ["python", "programa"],
-    "datos" : ["cadena", "entero", "lista", "variable"],
-    "estructuras" : ["bucle", "funcion"]
+    "general": ["python", "programa"],
+    "datos": ["cadena", "entero", "lista", "variable"],
+    "estructuras": ["bucle", "funcion"]
 }
-
-guessed = []
-attempts = 6
-puntos = 6
 
 print("¡Bienvenido al Ahorcado!")
 print()
 
 eleccion = ""
 
+# bucle para elegir y verificar q exista una categoria
 while eleccion not in words:
     print("Categorias disponibles: ")
-    
+
     for categoria in words.keys():
         print(" - ", categoria)
-        
+
     eleccion = input("Elegí una categoria: ").lower()
-    
+
     if eleccion not in words:
         print("Esa categoria no existe, intenta de nuevo")
-        
+
 print(f"Se juega con la categoria {eleccion}")
 print()
 
-word = random.choice(words[eleccion])
+palabras_categoria = random.sample(words[eleccion], len(words[eleccion]))
 
-while attempts > 0:
-    # Mostrar progreso: letras adivinadas y guiones para las que faltan
-    progress = ""
-    for letter in word:
+# contador que lleva cuántas palabras ya se usaron
+cont = 0
+
+puntos = 0
+
+for word in palabras_categoria:
+    guessed = []
+    attempts = 6
+
+    while attempts > 0:
+        # Mostrar progreso: letras adivinadas y guiones para las que faltan
+        progress = ""
+        for letter in word:
+            if letter in guessed:
+                progress += letter + " "
+            else:
+                progress += "_ "
+
+        print(progress)
+
+        if "_" not in progress:
+            print("¡Ganaste!")
+            print()
+            puntos += 6 
+            break
+
+        print(f"Intentos restantes: {attempts}")
+        print(f"Letras usadas: {', '.join(guessed)}")
+
+        letter = input("Ingresá una letra: ").lower()
+
+        if len(letter) != 1 or not letter.isalpha():
+            print("Entrada no válida")
+            continue
+
         if letter in guessed:
-            progress += letter + " "
+            print("Ya usaste esa letra.")
+        elif letter in word:
+            print("¡Bien! Esa letra está en la palabra.")
+            guessed.append(letter)
         else:
-            progress += "_ "
+            print("Esa letra no está en la palabra.")
+            guessed.append(letter)
+            attempts -= 1
+            puntos -= 1
+        print()
 
-    print(progress)
-
-    if "_" not in progress:
-        print("¡Ganaste!")
-        break
-
-    print(f"Intentos restantes: {attempts}")
-    print(f"Letras usadas: {', '.join(guessed)}")
-
-    letter = input("Ingresá una letra: ").lower()
-    
-    if len(letter) != 1 or not letter.isalpha():
-        print("Entrada no válida")
-        continue
-
-    if letter in guessed:
-        print("Ya usaste esa letra.")
-    elif letter in word:
-        print("¡Bien! Esa letra está en la palabra.")
-        guessed.append(letter)
     else:
-        print("Esa letra no está en la palabra.")
-        guessed.append(letter)
-        attempts -= 1
-        puntos -= 1
-    print()
+        print(f"¡Perdiste! La palabra era: {word}")
+        puntos = 0
 
-else:
-    print(f"¡Perdiste! La palabra era: {word}")
-    
+    cont += 1
+
+    # 
+    if cont < len(palabras_categoria):
+
+        seguir = ""
+        while seguir not in ["s", "n"]:
+            seguir = input("Querés seguir jugando? (s/n) ").lower()
+
+        if seguir == "n":
+            print("Gracias por jugar")
+            break
+    else:
+        print("No hay más palabras en la categoria")
+        print()
+
 print(f"Total de puntos: {puntos}")
