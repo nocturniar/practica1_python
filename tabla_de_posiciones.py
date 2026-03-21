@@ -73,3 +73,16 @@ while True:
             if mejor_equipo != "":
                 print(f"{mejor_equipo}: {max_puntos} pts")
                 lista_equipos.append(mejor_equipo)
+    elif opcion == 4:
+        print("------ELIMINAR EQUIPO------")
+        print()
+        
+        eliminar = input("Ingrese equipo a eliminar: ").lower()
+        
+        if eliminar in tabla:
+            tabla.pop(eliminar)
+            print("Equipo eliminado correctamente")
+            print()
+        else: 
+            print("Ese equipo no existe")
+  
