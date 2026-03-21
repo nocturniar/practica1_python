@@ -85,4 +85,8 @@ while True:
             print()
         else: 
             print("Ese equipo no existe")
-  
+    elif opcion == 5:
+        print("------SALIENDO DEL PROGRAMA-------")
+        break
+    else:
+        print("Esa opcion no existe")
