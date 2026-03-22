@@ -78,7 +78,8 @@ for word in palabras_categoria:
 
     else:
         print(f"¡Perdiste! La palabra era: {word}")
-        puntos = 0
+        if puntos < 0:
+            puntos = 0
        
     cont += 1
 
@@ -87,6 +88,8 @@ for word in palabras_categoria:
     if cont < len(palabras_categoria):
 
         seguir = input("Querés seguir jugando? Ingrese (s/n) ").lower()
+        print()
+        print("Los puntos se mostraran al terminar de jugar")
         
         # validacion de entrada 
         while seguir not in ["s", "n"]:
