@@ -36,6 +36,7 @@ puntos = 0
 for word in palabras_categoria:
     guessed = []
     attempts = 6
+    puntos_ronda = 6  # puntos_ronda comienza en 6 y se descuenta por errores
 
     while attempts > 0:
         # Mostrar progreso: letras adivinadas y guiones para las que faltan
@@ -51,15 +52,14 @@ for word in palabras_categoria:
         if "_" not in progress:
             print("¡Ganaste!")
             print()
-            puntos += 6
             break
 
         print(f"Intentos restantes: {attempts}")
         print(f"Letras usadas: {', '.join(guessed)}")
 
         letter = input("Ingresá una letra: ").lower()
-        
-        # verificacion de entrada 
+
+        # verificacion de entrada
         if len(letter) != 1 or not letter.isalpha():
             print("Entrada no válida")
             continue
@@ -73,27 +73,28 @@ for word in palabras_categoria:
             print("Esa letra no está en la palabra.")
             guessed.append(letter)
             attempts -= 1
-            puntos -= 1
+            puntos_ronda -= 1
         print()
 
     else:
         print(f"¡Perdiste! La palabra era: {word}")
-        if puntos < 0:
-            puntos = 0
-       
+
     cont += 1
+
+    puntos += puntos_ronda
+
+    print(f"Puntos obtenidos en esta ronda: {puntos_ronda}")
+    print()
 
     # condicion para preguntar al jugador si quiere seguir jugando
     # pregunta si el jugador quiere seguir, mientras queden palabras disponibles
     if cont < len(palabras_categoria):
 
         seguir = input("Querés seguir jugando? Ingrese (s/n) ").lower()
-        print()
-        print("Los puntos se mostraran al terminar de jugar")
-        
-        # validacion de entrada 
+
+        # validacion de entrada
         while seguir not in ["s", "n"]:
-           seguir = input("Ingrese únicamente (s/n): ").lower()
+            seguir = input("Ingrese únicamente (s/n): ").lower()
 
         if seguir == "n":
             print("Gracias por jugar")
